@@ -1,0 +1,366 @@
+/* Simple reset and warm notebook-inspired typography */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f7f4ee;
+  color: #2c2825;
+  line-height: 1.5;
+}
+
+/* Main page wrapper */
+.app-container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 18px 56px;
+}
+
+/* Header styled like the top of a personal ledger */
+.app-header {
+  text-align: left;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #e2dbd0;
+}
+
+.app-header h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #1f1c19;
+  margin-bottom: 4px;
+}
+
+.app-header p {
+  color: #6b635b;
+  font-size: 0.96rem;
+}
+
+/* Dashboard summary boxes */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.summary-card {
+  border-radius: 6px;
+  padding: 18px;
+  border: 1px solid #e2dbd0;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.05);
+}
+
+.card-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #5b534b;
+  margin-bottom: 6px;
+}
+
+.card-amount {
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.card-subtext {
+  font-size: 0.82rem;
+  color: #6b635b;
+}
+
+/* Green for Income */
+.income-card {
+  background-color: #f1f8f4;
+  border-color: #b7dec7;
+}
+
+.income-card .card-amount {
+  color: #1b6e42;
+}
+
+/* Red for Expenses */
+.expense-card {
+  background-color: #fdf2f2;
+  border-color: #ebc3c3;
+}
+
+.expense-card .card-amount {
+  color: #b42b2b;
+}
+
+/* Blue for Remaining Balance */
+.balance-card {
+  background-color: #f1f6fc;
+  border-color: #bed3ec;
+}
+
+.balance-card .card-amount {
+  color: #1b5699;
+}
+
+.savings-badge {
+  color: #1b5699;
+  font-weight: 500;
+}
+
+/* Side-by-side Income and Expense forms */
+.forms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.transaction-form {
+  background-color: #fffdf9;
+  border: 1px solid #e2dbd0;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.05);
+}
+
+.form-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee8de;
+}
+
+.income-form .form-title {
+  color: #1b6e42;
+}
+
+.expense-form .form-title {
+  color: #b42b2b;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #3f3934;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 0.98rem;
+  background-color: #ffffff;
+  color: #2c2825;
+  border: 1px solid #cfc6b8;
+  border-radius: 4px;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #1b5699;
+  box-shadow: 0 0 0 2px rgba(27, 86, 153, 0.14);
+}
+
+.error-message {
+  background-color: #fdf2f2;
+  color: #b42b2b;
+  border: 1px solid #ebc3c3;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.submit-btn:active {
+  transform: translateY(1px);
+}
+
+.income-btn {
+  background-color: #1b6e42;
+}
+
+.income-btn:hover {
+  background-color: #155935;
+}
+
+.expense-btn {
+  background-color: #b42b2b;
+}
+
+.expense-btn:hover {
+  background-color: #962222;
+}
+
+/* Transaction History ledger */
+.transaction-section {
+  background-color: #fffdf9;
+  border: 1px solid #e2dbd0;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2dbd0;
+}
+
+.section-header h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.2rem;
+  color: #1f1c19;
+}
+
+.transaction-count {
+  font-size: 0.85rem;
+  color: #6b635b;
+}
+
+.empty-message {
+  text-align: center;
+  color: #6b635b;
+  padding: 28px 12px;
+  font-style: italic;
+}
+
+.transaction-list {
+  list-style: none;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed #dfd8cc;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.type-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.income-badge {
+  background-color: #f1f8f4;
+  color: #1b6e42;
+  border-color: #b7dec7;
+}
+
+.expense-badge {
+  background-color: #fdf2f2;
+  color: #b42b2b;
+  border-color: #ebc3c3;
+}
+
+.transaction-title {
+  font-weight: 600;
+  color: #2c2825;
+}
+
+.transaction-date {
+  font-size: 0.8rem;
+  color: #787067;
+}
+
+.transaction-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.income-text {
+  color: #1b6e42;
+}
+
+.expense-text {
+  color: #b42b2b;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #787067;
+  border: 1px solid #d4ccc0;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #fdf2f2;
+  color: #b42b2b;
+  border-color: #ebc3c3;
+}
+
+/* Mobile-friendly layout */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 20px 14px 40px;
+  }
+
+  .app-header h1 {
+    font-size: 1.55rem;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .forms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transaction-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
